@@ -57,10 +57,10 @@
 > > }
 > > ```
 
-2. 회원자신 조회
+2. 회원 id로 조회
 >- method : GET
 >- endpoint : /users/{user_id}
->- Description : ID, PW, Nickname으로 회원가입을 합ㅂ니다.
+>- Description : ID, PW, Nickname으로 회원가입을 합니다.
 >- Example :
 > > URL : [GET] /users/{user_id}  
 > > Request Body :  
@@ -77,3 +77,22 @@
 > > }
 > > ```
 
+3. 전체 회원 조회
+>- method : GET
+>- endpoint : /users/
+>- Description : 회원 전체를 조회하여 user_id : user_nickname 으로 반환합니다.
+>- Example :
+> > URL : [GET] /users/
+> > Request Body :  
+> > ```
+> > /users/
+> > ```
+> > Response Body : 
+> > ```
+> > {
+> >     "success": {true}
+> >     "message": "",
+> >     "errors": "",
+> >     "data": "[{\"user_id\":\"sool\",\"user_nickname\":\"기무서무지니\"},{\"user_id\":\"duck\",\"user_nickname\":\"덕\"}]"
+> > }
+> > ```
