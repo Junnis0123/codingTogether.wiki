@@ -57,4 +57,23 @@
 > > }
 > > ```
 
+2. 회원가입
+>- method : GET
+>- endpoint : /users/{user_id}
+>- Description : ID, PW, Nickname으로 회원가입을 합ㅂ니다.
+>- Example :
+> > URL : [GET] /users/{user_id}
+> > Request Body :  
+> >```
+> > /users/sool
+> >```
+> > Response Body : // 생각해보면 id 중복 체크가 필요하지만 일단은 패쓰하겠습니다.
+> > ```
+> > {
+> >     "success": {true} or {false} //성공 여부
+> >     "message": "",
+> >     "errors": "",
+> >     "data": "기무서무지니"
+> > }
+> > ```
 
