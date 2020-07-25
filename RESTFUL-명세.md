@@ -57,7 +57,7 @@
 > > }
 > > ```
 
-2. 회원가입
+2. 회원자신 조회
 >- method : GET
 >- endpoint : /users/{user_id}
 >- Description : ID, PW, Nickname으로 회원가입을 합ㅂ니다.
