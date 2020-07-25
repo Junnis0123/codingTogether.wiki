@@ -62,7 +62,7 @@
 >- endpoint : /users/{user_id}
 >- Description : ID, PW, Nickname으로 회원가입을 합ㅂ니다.
 >- Example :
-> > URL : [GET] /users/{user_id}
+> > URL : [GET] /users/{user_id}  
 > > Request Body :  
 > >```
 > > /users/sool
