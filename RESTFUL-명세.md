@@ -18,11 +18,11 @@
 >- Example :
 > > URL : [POST] /auth/login
 > > Request Body :  
-> >```
+> > ```
 > > { 'user_id' : 'sool' ,
 > >   'user_pw' : '1234'
 > > }
-> >```
+> > ```
 > > Response Body : 
 > > ```
 > > {
@@ -41,12 +41,12 @@
 >- Example :
 > > URL : [POST] /users/
 > > Request Body :  
-> >```
+> > ```
 > > { 'user_id' : 'junnis0123' ,
 > >   'user_pw' : '0123',
 > >   'user_nickname' : '킹선진'
 > > }
-> >```
+> > ```
 > > Response Body : // 생각해보면 id 중복 체크가 필요하지만 일단은 패쓰하겠습니다.
 > > ```
 > > {
@@ -64,9 +64,9 @@
 >- Example :
 > > URL : [GET] /users/{user_id}  
 > > Request Body :  
-> >```
+> > ```
 > > /users/sool
-> >```
+> > ```
 > > Response Body : // 생각해보면 id 중복 체크가 필요하지만 일단은 패쓰하겠습니다.
 > > ```
 > > {
