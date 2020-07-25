@@ -27,13 +27,34 @@
 > > ```
 > > {
 > >     "success": {true} or {false} //로그인 여부
-> >     "message": null,
-> >     "errors": null,
+> >     "message": "",
+> >     "errors": "",
 > >     "data": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI1OThkZGI2MzIyYWMxMDExZTA3MDJjYjAiLCJ1c2VybmFtZSI6InRlc3QxIiwibmFtZSI6InRlc3QxIiwiZW1haWwiOiIiLCJpYXQiOjE1MDQ3MzI2NzcsImV4cCI6MTUwNDgxOTA3N30.4eG2zGpSeY2XezKB4Djf6usy7DdygIybR1VKUBj-ScE"
 > > }
 > > ```
 
-
-
+### User
+1. 회원가입
+>- method : POST
+>- endpoint : /users/
+>- Description : ID, PW, Nickname으로 회원가입을 합ㅂ니다.
+>- Example :
+> > URL : [POST] /users/
+> > Request Body :  
+> >```
+> > { 'user_id' : 'junnis0123' ,
+> >   'user_pw' : '0123',
+> >   'user_nickname' : '킹선진'
+> > }
+> >```
+> > Response Body : // 생각해보면 id 중복 체크가 필요하지만 일단은 패쓰하겠습니다.
+> > ```
+> > {
+> >     "success": {true} or {false} //성공 여부
+> >     "message": "",
+> >     "errors": "",
+> >     "data": ""
+> > }
+> > ```
 
 
