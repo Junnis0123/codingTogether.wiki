@@ -20,7 +20,7 @@
 > > Request Body :  
 > > ```
 > > { 'user_id' : 'sool' ,
-> >   'user_pw' : '1234'
+> >   'user_pw' : base64('1234')
 > > }
 > > ```
 > > Response Body : 
@@ -43,7 +43,7 @@
 > > Request Body :  
 > > ```
 > > { 'user_id' : 'junnis0123' ,
-> >   'user_pw' : '0123',
+> >   'user_pw' : base64('0123'),
 > >   'user_nickname' : '킹선진'
 > > }
 > > ```
