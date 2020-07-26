@@ -37,7 +37,7 @@
 1. 회원가입
 >- method : POST
 >- endpoint : /users/
->- Description : ID, PW, Nickname으로 회원가입을 합ㅂ니다.
+>- Description : ID, PW, Nickname으로 회원가입을 합니다.
 >- Example :
 > > URL : [POST] /users/
 > > Request Body :  
@@ -57,17 +57,18 @@
 > > }
 > > ```
 
-2. 회원 id로 조회
+2. 회원 id로 조회 - 테스트용임, 실제로는 불가능해야 함.
 >- method : GET
->- endpoint : /users/{user_id}
->- Description : ID, PW, Nickname으로 회원가입을 합니다.
+>- endpoint : /users/test/{user_id}
+>- Description : user_id
 >- Example :
 > > URL : [GET] /users/{user_id}  
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"
 > > Request Body :  
 > > ```
 > > /users/sool
 > > ```
-> > Response Body : // 생각해보면 id 중복 체크가 필요하지만 일단은 패쓰하겠습니다.
+> > Response Body :
 > > ```
 > > {
 > >     "success": {true} or {false} //성공 여부
@@ -83,6 +84,7 @@
 >- Description : 회원 전체를 조회하여 user_id : user_nickname 으로 반환합니다.
 >- Example :
 > > URL : [GET] /users/
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"
 > > Request Body :  
 > > ```
 > > /users/
@@ -94,5 +96,26 @@
 > >     "message": "",
 > >     "errors": "",
 > >     "data": "[{\"user_id\":\"sool\",\"user_nickname\":\"기무서무지니\"},{\"user_id\":\"duck\",\"user_nickname\":\"덕\"}]"
+> > }
+> > ```
+
+4. 자기정보 조회
+>- method : GET
+>- endpoint : /users/me
+>- Description : 자기 자신 닉네임 확인.
+>- Example :
+> > URL : [GET] /users/{user_id}  
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"
+> > Request Body :  
+> > ```
+> > /users/sool
+> > ```
+> > Response Body :
+> > ```
+> > {
+> >     "success": {true} or {false} //성공 여부
+> >     "message": "",
+> >     "errors": "",
+> >     "data": "기무서무지니"
 > > }
 > > ```
