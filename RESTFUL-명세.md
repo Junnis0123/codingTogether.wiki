@@ -33,6 +33,23 @@
 > > }
 > > ```
 
+2. 아이디 중복 체크
+>- method : GET
+>- endpoint : /auth/duplication/{user_id}
+>- Description : ID를 이용하여 중복 체크
+>- Example :
+> > URL : [POST] /auth/duplication/sool
+> > Response Body : 
+> > HTTP Response : 200(중복 없음) or 409(중복 존재)
+> > ```
+> > {
+> >     "success": {true} or {false} //true = 중복 X, false = 중복
+> >     "message": "",
+> >     "errors": "",
+> >     "data": 
+> > }
+> > ```
+
 ### User
 1. 회원가입
 >- method : POST
@@ -47,7 +64,8 @@
 > >   'user_nickname' : '킹선진'
 > > }
 > > ```
-> > Response Body : // 생각해보면 id 중복 체크가 필요하지만 일단은 패쓰하겠습니다.
+> > Response Body :  
+> > HTTP Response : 200(성공) or 500(실패)
 > > ```
 > > {
 > >     "success": {true} or {false} //성공 여부
@@ -110,7 +128,8 @@
 > > ```
 > > /users/sool
 > > ```
-> > Response Body :
+> > Response Body :  
+> > HTTP Response : 200(성공) or 204(존재 없음) or 401(토큰 인증 문제)
 > > ```
 > > {
 > >     "success": {true} or {false} //성공 여부
