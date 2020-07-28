@@ -162,6 +162,6 @@
 > >     "success": {true}
 > >     "message": "",
 > >     "errors": "",
-> >     "data": "[{\"user_id\":\"sool\",\"user_nickname\":\"기무서무지니\"},{\"user_id\":\"duck\",\"user_nickname\":\"덕\"}]"
+> >     "data": "[{\"codingTogether_Orgnizer_name\":\"기무서무지니\",\"codingTogether_create_time\":\"2020-07-27 17:05:50\",\"codingTogether_idx\":1,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":4,\"codingTogether_name\":\"테스트1\"},{\"codingTogether_Orgnizer_name\":\"덕\",\"codingTogether_create_time\":\"2020-07-27 17:06:55\",\"codingTogether_idx\":2,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":3,\"codingTogether_name\":\"테스트2\"}]"
 > > }
 > > ```
