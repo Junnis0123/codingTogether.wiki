@@ -9,6 +9,9 @@
 > 2. [GET] /users
 > 3. [GET] /users/{user_id}
 
+- CodingTogether control
+> 1. [GET] /codingtogethers
+
 ## API 스펙 상세 설명
 ### Auth
 1. 로그인
@@ -137,5 +140,28 @@
 > >     "message": "",
 > >     "errors": "",
 > >     "data": "기무서무지니"
+> > }
+> > ```
+
+### CodingTogether
+3. 전체 회원 조회
+>- method : GET
+>- endpoint : /codingtogethers
+>- Description : 모임 전체 목록을 반환합니다.
+>- Example :
+> > URL : [GET] /codingtogethers
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
+> > Request Body :  
+> > ```
+> > /codingtogethers
+> > ```
+> > Response Body : 
+> > HTTP Response : 200(성공) or 401(토큰 인증 문제)
+> > ```
+> > {
+> >     "success": {true}
+> >     "message": "",
+> >     "errors": "",
+> >     "data": "[{\"user_id\":\"sool\",\"user_nickname\":\"기무서무지니\"},{\"user_id\":\"duck\",\"user_nickname\":\"덕\"}]"
 > > }
 > > ```
