@@ -1,15 +1,15 @@
 ## API 스펙 요약
 
-- Auth
+- [Auth](#auth)
 > 1. [POST] /auth/login
 > 2. [GET] /auth/me
 
-- User control
+- [User control](#user)
 > 1. [POST] /users
 > 2. [GET] /users
 > 3. [GET] /users/{user_id}
 
-- CodingTogether control
+- [CodingTogether control](#codingtogether)
 > 1. [GET] /codingtogethers
 > 2. [POST] /codingtogheters/
 ## API 스펙 상세 설명
