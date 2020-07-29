@@ -130,7 +130,6 @@
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
-> > /users/sool
 > > ```
 > > Response Body :  
 > > HTTP Response : 200(성공) or 204(존재 없음) or 401(토큰 인증 문제)
@@ -144,7 +143,7 @@
 > > ```
 
 ### CodingTogether
-3. 전체 회원 조회
+1. 전체 모임 조회
 >- method : GET
 >- endpoint : /codingtogethers
 >- Description : 모임 전체 목록을 반환합니다.
@@ -164,4 +163,27 @@
 > >     "errors": "",
 > >     "data": "[{\"codingTogether_Orgnizer_name\":\"기무서무지니\",\"codingTogether_create_time\":\"2020-07-27 17:05:50\",\"codingTogether_idx\":1,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":4,\"codingTogether_name\":\"테스트1\"},{\"codingTogether_Orgnizer_name\":\"덕\",\"codingTogether_create_time\":\"2020-07-27 17:06:55\",\"codingTogether_idx\":2,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":3,\"codingTogether_name\":\"테스트2\"}]"
 > > }
+> > ```
+
+2. 모임 만들기
+>- method : POST
+>- endpoint : /codingtogethers/
+>- Description : 모임을 생성한다. //좀 더 보안이 필요해보이지만 일단 넘어간다.
+>- Example :
+> > URL : [POST] /codingtogethers/
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
+> > Request Body :  
+> > ```
+> > { 'codingtogether_name' : '모각코모임테스트1' ,
+> >   'codingtogether_contents' : '테스트입니다. 확인 !!!!!'
+> > }
+> > ```
+> > Response Body : 
+> > HTTP Response : 200(성공) or 401(토큰 인증 문제) or 500(알 수 없는 에러)
+> > ```
+> > {
+> >     "success": {true} or {false}
+> >     "message": "Create Success", or "Create Failure"
+> >     "errors": "Create Failure",
+> >     "data": "
 > > ```
