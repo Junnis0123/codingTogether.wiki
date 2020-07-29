@@ -11,7 +11,10 @@
 
 - [CodingTogether control](#codingtogether)
 > 1. [GET] /codingtogethers
-> 2. [POST] /codingtogheters/
+> 2. [POST] /codingtogethers/
+> 3. [GET] /codingtogethers/me
+> 4. [GET] /codingtogethers/{codingtogether_idx} - 미구현 ^^
+
 ## API 스펙 상세 설명
 ### Auth
 1. 로그인
@@ -159,8 +162,8 @@
 > > ```
 > > {
 > >     "success": {true}
-> >     "message": "",
-> >     "errors": "",
+> >     "message": "Lookup Success", or "Lookup Failure"
+> >     "errors": "Lookup Failure",
 > >     "data": "[{\"codingTogether_Orgnizer_name\":\"기무서무지니\",\"codingTogether_create_time\":\"2020-07-27 17:05:50\",\"codingTogether_idx\":1,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":4,\"codingTogether_name\":\"테스트1\"},{\"codingTogether_Orgnizer_name\":\"덕\",\"codingTogether_create_time\":\"2020-07-27 17:06:55\",\"codingTogether_idx\":2,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":3,\"codingTogether_name\":\"테스트2\"}]"
 > > }
 > > ```
@@ -186,4 +189,25 @@
 > >     "message": "Create Success", or "Create Failure"
 > >     "errors": "Create Failure",
 > >     "data": ""
+> > ```
+
+3. 자기 가입 모임 조회
+>- method : GET
+>- endpoint : /codingtogethers/me
+>- Description : 본인이 가입한 모임을 조회한다.
+>- Example :
+> > URL : [POST] /codingtogethers/me
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
+> > Request Body :  
+> > ```
+> > ```
+> > Response Body : 
+> > HTTP Response : 200(성공) or 401(토큰 인증 문제) or 500(알 수 없는 에러)
+> > ```
+> > {
+> >     "success": {true} or {false}
+> >     "message": "Lookup Success", or "Lookup Failure"
+> >     "errors": "Lookup Failure",
+> >     "data": "[{\"codingTogether_Orgnizer_name\":\"기무서무지니\",\"codingTogether_create_time\":\"2020-07-27 17:05:50\",\"codingTogether_idx\":1,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":4,\"codingTogether_name\":\"테스트1\"},{\"codingTogether_Orgnizer_name\":\"덕\",\"codingTogether_create_time\":\"2020-07-27 17:06:55\",\"codingTogether_idx\":2,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":3,\"codingTogether_name\":\"테스트2\"}]"
+> > }
 > > ```
