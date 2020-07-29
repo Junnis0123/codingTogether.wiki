@@ -11,7 +11,7 @@
 
 - CodingTogether control
 > 1. [GET] /codingtogethers
-
+> 2. [POST] /codingtogheters/
 ## API 스펙 상세 설명
 ### Auth
 1. 로그인
@@ -185,5 +185,5 @@
 > >     "success": {true} or {false}
 > >     "message": "Create Success", or "Create Failure"
 > >     "errors": "Create Failure",
-> >     "data": "
+> >     "data": ""
 > > ```
