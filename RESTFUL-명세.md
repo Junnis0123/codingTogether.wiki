@@ -145,14 +145,14 @@
 ### CodingTogether
 1. 전체 모임 조회
 >- method : GET
->- endpoint : /codingtogethers
+>- endpoint : /codingtogethers/
 >- Description : 모임 전체 목록을 반환합니다.
 >- Example :
-> > URL : [GET] /codingtogethers
+> > URL : [GET] /codingtogethers/
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
-> > /codingtogethers
+> > /codingtogethers/
 > > ```
 > > Response Body : 
 > > HTTP Response : 200(성공) or 401(토큰 인증 문제)
