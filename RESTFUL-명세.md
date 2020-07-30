@@ -9,11 +9,11 @@
 > 2. [GET] /users
 > 3. [GET] /users/{userID}
 
-- [CodingTogether control](#codingtogether)
-> 1. [GET] /codingtogethers
-> 2. [POST] /codingtogethers/
-> 3. [GET] /codingtogethers/me
-> 4. [GET] /codingtogethers/{codingtogether_idx} - 미구현 ^^
+- [CodingTogether control](#codingTogether)
+> 1. [GET] /codingTogethers
+> 2. [POST] /codingTogether/
+> 3. [GET] /codingTogether/me
+> 4. [GET] /codingTogether/{codingTogetherIdx}  
 
 ## API 스펙 상세 설명
 ### Auth
@@ -148,14 +148,14 @@
 ### CodingTogether
 1. 전체 모임 조회
 >- method : GET
->- endpoint : /codingtogethers/
+>- endpoint : /codingTogethers/
 >- Description : 모임 전체 목록을 반환합니다.
 >- Example :
-> > URL : [GET] /codingtogethers/
+> > URL : [GET] /codingTogethers/
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
-> > /codingtogethers/
+> > /codingTogethers/
 > > ```
 > > Response Body : 
 > > HTTP Response : 200(성공) or 401(토큰 인증 문제)
@@ -170,15 +170,15 @@
 
 2. 모임 만들기
 >- method : POST
->- endpoint : /codingtogethers/
+>- endpoint : /codingTogethers/
 >- Description : 모임을 생성한다. //좀 더 보안이 필요해보이지만 일단 넘어간다.
 >- Example :
-> > URL : [POST] /codingtogethers/
+> > URL : [POST] /codingTogethers/
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
-> > { 'codingtogetherName' : '모각코모임테스트1' ,
-> >   'codingtogetherContents' : '테스트입니다. 확인 !!!!!'
+> > { 'codingTogetherName' : '모각코모임테스트1' ,
+> >   'codingTogetherContents' : '테스트입니다. 확인 !!!!!'
 > > }
 > > ```
 > > Response Body : 
@@ -187,16 +187,16 @@
 > > {
 > >     "success": {true} or {false}
 > >     "message": "모각코 생성 성공", or "모각코 생성 실패"
-> >     "errors": "Codingtogether Create Failure",
+> >     "errors": "CodingTogether Create Failure",
 > >     "data": ""
 > > ```
 
 3. 자기 가입 모임 조회
 >- method : GET
->- endpoint : /codingtogethers/me
+>- endpoint : /codingTogethers/me
 >- Description : 본인이 가입한 모임을 조회한다.
 >- Example :
-> > URL : [POST] /codingtogethers/me
+> > URL : [POST] /codingTogethers/me
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
@@ -209,5 +209,26 @@
 > >     "message": "참가 모각코 조회 섣공", or "참가 모각코 조회 실패"
 > >     "errors": "Lookup Failure",
 > >     "data": "[{\"codingTogetherOrgnizerName\":\"기무서무지니\",\"codingTogetherCreateTime\":\"2020-07-27 17:05:50\",\"codingTogetherIdx\":1,\"codingTogetherImgURL\":{\"String\":\"\",\"Valid\":false},\"codingTogetherMemberCount\":4,\"codingTogetherName\":\"테스트1\"},{\"codingTogetherOrgnizerName\":\"덕\",\"codingTogetherCreateTime\":\"2020-07-27 17:06:55\",\"codingTogetherIdx\":2,\"codingTogetherImgURL\":{\"String\":\"\",\"Valid\":false},\"codingTogetherMemberCount\":3,\"codingTogetherName\":\"테스트2\"}]"
+> > }
+> > ```
+
+4. 모임 상세 정보 조회
+>- method : GET
+>- endpoint : /codingTogethers/{codingTogetherIdx}
+>- Description : 본인이 가입한 모임을 조회한다.
+>- Example :
+> > URL : [POST] /codingTogethers/1
+> > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
+> > Request Body :  
+> > ```
+> > ```
+> > Response Body : 
+> > HTTP Response : 200(성공) or 401(토큰 인증 문제) or 500(알 수 없는 에러)
+> > ```
+> > {
+> >     "success": {true} or {false}
+> >     "message": "조회 섣공", or "조회 실패"
+> >     "errors": "Lookup Failure",
+> >     "data": ""{\"codingTogetherContents\":\"1번모임이다능\"}"
 > > }
 > > ```
