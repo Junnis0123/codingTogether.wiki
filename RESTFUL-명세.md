@@ -2,7 +2,7 @@
 
 - [Auth](#auth)
 > 1. [POST] /auth/login
-> 2. [GET] /auth/me
+> 2. [GET] /auth/duplication/{userID}
 
 - [User control](#user)
 > 1. [POST] /users
