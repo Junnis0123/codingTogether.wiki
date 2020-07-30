@@ -129,7 +129,7 @@
 >- endpoint : /users/me
 >- Description : 자기 자신 닉네임 확인.
 >- Example :
-> > URL : [GET] /users/{userID}  
+> > URL : [GET] /users/me  
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
