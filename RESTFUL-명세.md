@@ -7,7 +7,7 @@
 - [User control](#user)
 > 1. [POST] /users
 > 2. [GET] /users
-> 3. [GET] /users/{user_id}
+> 3. [GET] /users/{userID}
 
 - [CodingTogether control](#codingtogether)
 > 1. [GET] /codingtogethers
@@ -25,24 +25,24 @@
 > > URL : [POST] /auth/login
 > > Request Body :  
 > > ```
-> > { 'user_id' : 'sool' ,
-> >   'user_pw' : base64('1234')
+> > { 'userID' : 'sool' ,
+> >   'userPW' : base64('1234')
 > > }
 > > ```
 > > Response Body : 
 > > ```
 > > {
 > >     "success": {true} or {false} //로그인 여부
-> >     "message": "",
-> >     "errors": "",
-> >     "AccessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI1OThkZGI2MzIyYWMxMDExZTA3MDJjYjAiLCJ1c2VybmFtZSI6InRlc3QxIiwibmFtZSI6InRlc3QxIiwiZW1haWwiOiIiLCJpYXQiOjE1MDQ3MzI2NzcsImV4cCI6MTUwNDgxOTA3N30.4eG2zGpSeY2XezKB4Djf6usy7DdygIybR1VKUBj-ScE"
-> >     "RefreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1OTgzNDI4NjgsInJlYWxfaXAiOiI6OjEiLCJ1c2VyX2lkeCI6IjMifQ.YQvmXfT1hLwGre-2MUaaH2XzLPJOICMxy63_grPoLGs"
+> >     "message": "로그인 성공" or "로그인 실패",
+> >     "errors": "" or "Not correct ID or PW",
+> >     "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI1OThkZGI2MzIyYWMxMDExZTA3MDJjYjAiLCJ1c2VybmFtZSI6InRlc3QxIiwibmFtZSI6InRlc3QxIiwiZW1haWwiOiIiLCJpYXQiOjE1MDQ3MzI2NzcsImV4cCI6MTUwNDgxOTA3N30.4eG2zGpSeY2XezKB4Djf6usy7DdygIybR1VKUBj-ScE"
+> >     "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1OTgzNDI4NjgsInJlYWxfaXAiOiI6OjEiLCJ1c2VyX2lkeCI6IjMifQ.YQvmXfT1hLwGre-2MUaaH2XzLPJOICMxy63_grPoLGs"
 > > }
 > > ```
 
 2. 아이디 중복 체크
 >- method : GET
->- endpoint : /auth/duplication/{user_id}
+>- endpoint : /auth/duplication/{userID}
 >- Description : ID를 이용하여 중복 체크
 >- Example :
 > > URL : [POST] /auth/duplication/sool
@@ -51,8 +51,8 @@
 > > ```
 > > {
 > >     "success": {true} or {false} //true = 중복 X, false = 중복
-> >     "message": "",
-> >     "errors": "",
+> >     "message": "사용가능한 ID입니다." or "중복된 ID입니다.",
+> >     "errors": "" or "Duplicate ID",
 > >     "data": 
 > > }
 > > ```
@@ -66,9 +66,9 @@
 > > URL : [POST] /users/
 > > Request Body :  
 > > ```
-> > { 'user_id' : 'junnis0123' ,
-> >   'user_pw' : base64('0123'),
-> >   'user_nickname' : '킹선진'
+> > { 'userID' : 'junnis0123' ,
+> >   'userPW' : base64('0123'),
+> >   'userNickname' : '킹선진'
 > > }
 > > ```
 > > Response Body :  
@@ -76,18 +76,18 @@
 > > ```
 > > {
 > >     "success": {true} or {false} //성공 여부
-> >     "message": "",
-> >     "errors": "",
+> >     "message": "회원 가입 완료" or "회원 가입 실패",
+> >     "errors": "" or "Not correct ID",
 > >     "data": ""
 > > }
 > > ```
 
 2. 회원 id로 조회 - 테스트용임, 실제로는 불가능해야 함.
 >- method : GET
->- endpoint : /users/test/{user_id}
->- Description : user_id
+>- endpoint : /users/test/{userID}
+>- Description : 테스트용 특정 USER 조회 기능
 >- Example :
-> > URL : [GET] /users/{user_id}  
+> > URL : [GET] /users/test/{userID}  
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
@@ -106,7 +106,7 @@
 3. 전체 회원 조회
 >- method : GET
 >- endpoint : /users/
->- Description : 회원 전체를 조회하여 user_id : user_nickname 으로 반환합니다.
+>- Description : 회원 전체를 조회하여 userID : userNickname 으로 반환합니다.
 >- Example :
 > > URL : [GET] /users/
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
@@ -118,9 +118,9 @@
 > > ```
 > > {
 > >     "success": {true}
-> >     "message": "",
+> >     "message": "전체 조회 완료",
 > >     "errors": "",
-> >     "data": "[{\"user_id\":\"sool\",\"user_nickname\":\"기무서무지니\"},{\"user_id\":\"duck\",\"user_nickname\":\"덕\"}]"
+> >     "data": "[{\"userID\":\"sool\",\"userNickname\":\"기무서무지니\"},{\"userID\":\"duck\",\"userNickname\":\"덕\"}]"
 > > }
 > > ```
 
@@ -129,7 +129,7 @@
 >- endpoint : /users/me
 >- Description : 자기 자신 닉네임 확인.
 >- Example :
-> > URL : [GET] /users/{user_id}  
+> > URL : [GET] /users/{userID}  
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
@@ -139,8 +139,8 @@
 > > ```
 > > {
 > >     "success": {true} or {false} //성공 여부
-> >     "message": "",
-> >     "errors": "",
+> >     "message": "조회 성공" or "조회 실패",
+> >     "errors": "" or "Not correct user idx",
 > >     "data": "기무서무지니"
 > > }
 > > ```
@@ -162,9 +162,9 @@
 > > ```
 > > {
 > >     "success": {true}
-> >     "message": "Lookup Success", or "Lookup Failure"
+> >     "message": "조회 성공", or "조회 실패"
 > >     "errors": "Lookup Failure",
-> >     "data": "[{\"codingTogether_Orgnizer_name\":\"기무서무지니\",\"codingTogether_create_time\":\"2020-07-27 17:05:50\",\"codingTogether_idx\":1,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":4,\"codingTogether_name\":\"테스트1\"},{\"codingTogether_Orgnizer_name\":\"덕\",\"codingTogether_create_time\":\"2020-07-27 17:06:55\",\"codingTogether_idx\":2,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":3,\"codingTogether_name\":\"테스트2\"}]"
+> >     "data": "[{\"codingTogetherOrgnizerName\":\"기무서무지니\",\"codingTogetherCreateTime\":\"2020-07-27 17:05:50\",\"codingTogetherIdx\":1,\"codingTogetherImgURL\":{\"String\":\"\",\"Valid\":false},\"codingTogetherMemberCount\":4,\"codingTogetherName\":\"테스트1\"},{\"codingTogetherOrgnizerName\":\"덕\",\"codingTogetherCreateTime\":\"2020-07-27 17:06:55\",\"codingTogetherIdx\":2,\"codingTogetherImgURL\":{\"String\":\"\",\"Valid\":false},\"codingTogetherMemberCount\":3,\"codingTogetherName\":\"테스트2\"}]"
 > > }
 > > ```
 
@@ -177,8 +177,8 @@
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
 > > Request Body :  
 > > ```
-> > { 'codingtogether_name' : '모각코모임테스트1' ,
-> >   'codingtogether_contents' : '테스트입니다. 확인 !!!!!'
+> > { 'codingtogetherName' : '모각코모임테스트1' ,
+> >   'codingtogetherContents' : '테스트입니다. 확인 !!!!!'
 > > }
 > > ```
 > > Response Body : 
@@ -186,8 +186,8 @@
 > > ```
 > > {
 > >     "success": {true} or {false}
-> >     "message": "Create Success", or "Create Failure"
-> >     "errors": "Create Failure",
+> >     "message": "모각코 생성 성공", or "모각코 생성 실패"
+> >     "errors": "Codingtogether Create Failure",
 > >     "data": ""
 > > ```
 
@@ -206,8 +206,8 @@
 > > ```
 > > {
 > >     "success": {true} or {false}
-> >     "message": "Lookup Success", or "Lookup Failure"
+> >     "message": "참가 모각코 조회 섣공", or "참가 모각코 조회 실패"
 > >     "errors": "Lookup Failure",
-> >     "data": "[{\"codingTogether_Orgnizer_name\":\"기무서무지니\",\"codingTogether_create_time\":\"2020-07-27 17:05:50\",\"codingTogether_idx\":1,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":4,\"codingTogether_name\":\"테스트1\"},{\"codingTogether_Orgnizer_name\":\"덕\",\"codingTogether_create_time\":\"2020-07-27 17:06:55\",\"codingTogether_idx\":2,\"codingTogether_img_url\":{\"String\":\"\",\"Valid\":false},\"codingTogether_member_count\":3,\"codingTogether_name\":\"테스트2\"}]"
+> >     "data": "[{\"codingTogetherOrgnizerName\":\"기무서무지니\",\"codingTogetherCreateTime\":\"2020-07-27 17:05:50\",\"codingTogetherIdx\":1,\"codingTogetherImgURL\":{\"String\":\"\",\"Valid\":false},\"codingTogetherMemberCount\":4,\"codingTogetherName\":\"테스트1\"},{\"codingTogetherOrgnizerName\":\"덕\",\"codingTogetherCreateTime\":\"2020-07-27 17:06:55\",\"codingTogetherIdx\":2,\"codingTogetherImgURL\":{\"String\":\"\",\"Valid\":false},\"codingTogetherMemberCount\":3,\"codingTogetherName\":\"테스트2\"}]"
 > > }
 > > ```
