@@ -215,7 +215,7 @@
 4. 모임 상세 정보 조회
 >- method : GET
 >- endpoint : /codingTogethers/{codingTogetherIdx}
->- Description : 본인이 가입한 모임을 조회한다.
+>- Description : 본인이 가입한 모임과 모임을 조회한다.
 >- Example :
 > > URL : [POST] /codingTogethers/1
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
@@ -229,6 +229,6 @@
 > >     "success": {true} or {false}
 > >     "message": "조회 섣공", or "조회 실패"
 > >     "errors": "Lookup Failure",
-> >     "data": ""{\"codingTogetherContents\":\"1번모임이다능\"}"
+> >     "data": "{\"codingTogetherContents\":\"1번모임이다능\",\"codingTogetherUsers\":[{\"userID\":\"sool\",\"userNickname\":\"기무서무지니\"},{\"userID\":\"duck\",\"userNickname\":\"덕\"},{\"userID\":\"knight2995\",\"userNickname\":\"동현\"},{\"userID\":\"test123\",\"userNickname\":\"테스터\"}]}"
 > > }
 > > ```
