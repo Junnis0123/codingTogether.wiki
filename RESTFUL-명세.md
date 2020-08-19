@@ -13,9 +13,9 @@
 
 - [CodingTogether control](#codingTogether)
 > 1. [GET] /codingTogethers
-> 2. [POST] /codingTogether/
-> 3. [GET] /codingTogether/me
-> 4. [GET] /codingTogether/{codingTogetherIdx}  
+> 2. [POST] /codingTogethers/
+> 3. [GET] /codingTogethers/me
+> 4. [GET] /codingTogethers/{codingTogetherIdx}  
 
 ## API 스펙 상세 설명
 ### Auth
@@ -192,7 +192,7 @@
 1. 전체 모임 조회
 >- method : GET
 >- endpoint : /codingTogethers/
->- Description : 모임 전체 목록을 반환합니다.
+>- Description : 모임 전체 목록을 반환합니다. (단 공개된 모임만 반환한다.)
 >- Example :
 > > URL : [GET] /codingTogethers/
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
@@ -223,6 +223,9 @@
 > > { 'codingTogetherName' : '모각코모임테스트1' ,
 > >   'codingTogetherContents' : '테스트입니다. 확인 !!!!!',
 > >   'codingTogetherImgURL' : form Data File 형식
+> >   'codingTogetherStartTime' : '2020-08-19 09:11:09'
+> >   'codingTogetherEndTime' : '2020-08-19 09:11:09'
+> >   'codingTogetherPublic' : 'true' or 'false'
 > > }
 > > ```
 > > Response Body : 
@@ -230,15 +233,15 @@
 > > ```
 > > {
 > >     "success": {true} or {false}
-> >     "message": "모각코 생성 성공", or "모각코 생성 실패"
-> >     "errors": "CodingTogether Create Failure",
+> >     "message": "모각코 생성 성공" or "모각코 생성 실패"
+> >     "errors": "" or "CodingTogether Create Failure",
 > >     "data": ""
 > > ```
 
 3. 자기 가입 모임 조회
 >- method : GET
 >- endpoint : /codingTogethers/me
->- Description : 본인이 가입한 모임을 조회한다.
+>- Description : 본인이 가입한 모임을 조회한다. (공개/비공개 여부 상관없이 조회)
 >- Example :
 > > URL : [POST] /codingTogethers/me
 > > Request Header : "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE0NjE5NTcxMzZ9.RB3arc4-OyzASAaUhC2W3ReWaXAt_z2Fd3BN4aWTgEY"  
